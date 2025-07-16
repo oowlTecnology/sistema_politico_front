@@ -1,0 +1,116 @@
+<!-- Pantalla personalizada tipo resumen político -->
+<div class="dashboard-summary">
+  <div class="summary-cards">
+    <div class="summary-card militantes">
+      <div class="icon"><i class="feather icon-users"></i></div>
+      <div class="title">Militantes</div>
+      <div class="value">9,780</div>
+    </div>
+    <div class="summary-card nuevos-militantes">
+      <div class="icon"><i class="feather icon-user-plus"></i></div>
+      <div class="title">Nuevos Militantes</div>
+      <div class="value">1,530</div>
+    </div>
+    <div class="summary-card fidelizados">
+      <div class="icon"><i class="feather icon-heart"></i></div>
+      <div class="title">Fidelizados</div>
+      <div class="value">6,120</div>
+    </div>
+    <div class="summary-card dirigentes">
+      <div class="icon"><i class="feather icon-user"></i></div>
+      <div class="title">Dirigentes</div>
+      <div class="value">360</div>
+    </div>
+    <div class="summary-card meta-dirigentes">
+      <div class="icon"><i class="feather icon-target"></i></div>
+      <div class="title">Meta Dirigentes</div>
+      <div class="value">1,740</div>
+    </div>
+    <div class="summary-card recinto">
+      <div class="icon"><i class="feather icon-grid"></i></div>
+      <div class="title">Recinto</div>
+      <div class="value">340</div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="filters">
+      <form>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label>Provincia</label>
+            <select><option>Todos</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Municipio</label>
+            <input type="text" placeholder="Todos" />
+          </div>
+          <div class="filter-group">
+            <label>Circunscripción</label>
+            <select><option>Todos</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Distrito Municipal</label>
+            <select><option>Todos</option></select>
+          </div>
+        </div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label>Sector</label>
+            <select><option>Todos</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Paraje</label>
+            <input type="text" placeholder="Todos" />
+          </div>
+          <div class="filter-group">
+            <label>Recinto</label>
+            <select><option>Todos</option></select>
+          </div>
+          <div class="filter-group">
+            <label>Colegio</label>
+            <select><option>Todos</option></select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-primary">Más filtros</button>
+      </form>
+    </div>
+    <div class="sentiment-card">
+      <div class="sentiment-title">Sentimiento</div>
+      <div class="sentiment-chart">
+        <apx-chart
+          [series]="sentimentPieChart.series"
+          [chart]="sentimentPieChart.chart"
+          [labels]="sentimentPieChart.labels"
+          [colors]="sentimentPieChart.colors"
+          [legend]="sentimentPieChart.legend"
+          [dataLabels]="sentimentPieChart.dataLabels"
+        ></apx-chart>
+      </div>
+
+    </div>
+  </div>
+  <!-- Nueva fila: Mapa Territorial y Metas de Inscripciones -->
+  <div class="dashboard-row">
+    <div class="dashboard-col">
+      <div class="dashboard-card">
+        <div class="dashboard-card-title">Mapa Territorial</div>
+        <div id="mapa-territorial" style="height: 350px; width: 100%;"></div>
+      </div>
+    </div>
+    <div class="dashboard-col">
+      <div class="dashboard-card">
+        <div class="dashboard-card-title">Metas de Inscripciones</div>
+        <apx-chart
+          [series]="inscripcionesBarChart.series"
+          [chart]="inscripcionesBarChart.chart"
+          [xaxis]="inscripcionesBarChart.xaxis"
+          [colors]="inscripcionesBarChart.colors"
+          [dataLabels]="inscripcionesBarChart.dataLabels"
+          [plotOptions]="inscripcionesBarChart.plotOptions"
+          [legend]="inscripcionesBarChart.legend"
+        ></apx-chart>
+      </div>
+    </div>
+  </div>
+</div>
