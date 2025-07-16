@@ -1,6 +1,7 @@
 // angular import
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 // project import
 import { SharedModule } from 'src/app/theme/shared/shared.module';
@@ -21,6 +22,28 @@ import mapColor from 'src/fake-data/map-color-data.json';
   imports: [NgApexchartsModule]
 })
 export class PoliticalComponent implements OnInit {
+  selectedProvincia: string = '';
+  selectedMunicipio: string = '';
+  selectedCircunscripcion: string = '';
+  selectedDistrito: string = '';
+  selectedSector: string = '';
+  selectedParaje: string = '';
+  selectedRecinto: string = '';
+  selectedColegio: string = '';
+  filtroSexo: string = '';
+  filtroOcupacion: string = '';
+  filtroAnios: any[] = [];
+
+  constructor(private modalService: NgbModal) {}
+
+  openFiltrosModal(content: any) {
+    this.modalService.open(content, { size: 'md', centered: true });
+  }
+
+  aplicarFiltrosAvanzados(modal: any) {
+    // Aquí puedes manejar la lógica de aplicar los filtros avanzados
+    modal.close();
+  }
   // life cycle event
   ngOnInit() {
     setTimeout(() => {

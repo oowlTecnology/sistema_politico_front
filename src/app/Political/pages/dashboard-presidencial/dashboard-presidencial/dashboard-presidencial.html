@@ -1,0 +1,119 @@
+<div class="presi-dashboard">
+  <!-- Header con IA y saludo personalizado -->
+  <div class="presi-header d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">¡Bienvenido, Sr. Presidente!</h2>
+      <div class="text-muted fs-5">Panel de Predicción y Monitoreo de Campaña con IA</div>
+    </div>
+    <div class="ia-badge">
+      <i class="feather icon-cpu"></i> IA Activa
+    </div>
+  </div>
+
+  <!-- Provincias Ganadas Destacadas -->
+  <div class="card presi-ganadas-card mb-4">
+    <div class="card-header bg-transparent border-0 pb-0 d-flex align-items-center justify-content-between">
+      <h5 class="mb-0"><i class="feather icon-award me-2"></i>Provincias Ganadas</h5>
+      <span class="badge bg-success">Meta Superada</span>
+    </div>
+    <div class="card-body d-flex flex-wrap gap-3">
+      <div *ngFor="let p of provinciasGanadas" class="presi-badge-ganada bg-success text-white rounded px-3 py-2 mb-2 animate__animated animate__fadeInDown">
+        <div class="fw-bold"><i class="feather icon-check-circle me-1"></i> {{ p.provincia }}</div>
+        <div class="small">Dirigente: <b>{{ p.dirigente }}</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grid de gráficos compactos -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6 col-xl-3">
+      <div class="card presi-graph-card h-100">
+        <div class="card-header bg-transparent border-0 pb-0">
+          <h6 class="mb-0"><i class="feather icon-pie-chart me-2"></i>Distribución de Voto (Pie Chart)</h6>
+        </div>
+        <div class="card-body">
+          <apx-chart [series]="pieChart.series" [chart]="pieChart.chart" [labels]="pieChart.labels" [colors]="pieChart.colors" [legend]="pieChart.legend" [dataLabels]="pieChart.dataLabels"></apx-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 col-xl-3">
+      <div class="card presi-graph-card h-100">
+        <div class="card-header bg-transparent border-0 pb-0">
+          <h6 class="mb-0"><i class="feather icon-circle me-2"></i>Impacto Provincial (Bubble Chart)</h6>
+        </div>
+        <div class="card-body">
+          <apx-chart [series]="bubbleChart.series" [chart]="bubbleChart.chart" [xaxis]="bubbleChart.xaxis" [colors]="bubbleChart.colors" [dataLabels]="bubbleChart.dataLabels" [tooltip]="bubbleChart.tooltip"></apx-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 col-xl-3">
+      <div class="card presi-graph-card h-100">
+        <div class="card-header bg-transparent border-0 pb-0">
+          <h6 class="mb-0"><i class="feather icon-bar-chart-2 me-2"></i>Crecimiento por Provincia (Bar Chart)</h6>
+        </div>
+        <div class="card-body">
+          <apx-chart [series]="barChart.series" [chart]="barChart.chart" [xaxis]="barChart.xaxis" [colors]="barChart.colors" [dataLabels]="barChart.dataLabels" [plotOptions]="barChart.plotOptions"></apx-chart>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6 col-xl-3">
+      <div class="card presi-graph-card h-100">
+        <div class="card-header bg-transparent border-0 pb-0">
+          <h6 class="mb-0"><i class="feather icon-activity me-2"></i>Tendencia General (Line Chart)</h6>
+        </div>
+        <div class="card-body">
+          <apx-chart [series]="lineChart.series" [chart]="lineChart.chart" [xaxis]="lineChart.xaxis" [colors]="lineChart.colors" [stroke]="lineChart.stroke" [tooltip]="lineChart.tooltip"></apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulador de Escenarios (What-if) y Panel de Anomalías -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-8">
+      <div class="card presi-graph-card h-100">
+        <div class="card-header bg-transparent border-0 pb-0 d-flex align-items-center justify-content-between">
+          <h5 class="mb-0"><i class="feather icon-sliders me-2"></i>Simulador de Escenarios (What-if)</h5>
+          <span class="badge bg-success">Simulación IA</span>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Inversión en Publicidad Digital (millones RD$):</label>
+            <input type="range" min="1" max="10" [(ngModel)]="simPublic" class="form-range" (input)="actualizarSimulador()">
+            <span class="fw-bold">{{ simPublic }}M</span>
+          </div>
+          <apx-chart [series]="simuladorChart.series" [chart]="simuladorChart.chart" [xaxis]="simuladorChart.xaxis" [colors]="simuladorChart.colors" [stroke]="simuladorChart.stroke" [tooltip]="simuladorChart.tooltip"></apx-chart>
+          <div class="small text-muted mt-2">Ajusta la inversión y observa el impacto estimado en la intención de voto.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card presi-alert mb-4 alert-warning d-flex align-items-center h-100">
+        <i class="feather icon-alert-octagon me-3 fs-3"></i>
+        <div>
+          <div class="fw-bold">¡Anomalía Detectada!</div>
+          <div class="small">La IA ha detectado un pico inusual de menciones negativas en la última hora. <span class="badge bg-danger">ALERTA ML</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección de Pregunta a la IA sobre provincias -->
+  <div class="card presi-graph-card mb-4">
+    <div class="card-header bg-transparent border-0 pb-0 d-flex align-items-center justify-content-between">
+      <h5 class="mb-0"><i class="feather icon-message-circle me-2"></i>¿Qué está pasando en la provincia...?</h5>
+      <span class="badge bg-primary">IA Conversacional</span>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="preguntarIAProvincia()" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <select class="form-select w-auto" [(ngModel)]="provinciaPregunta" name="provinciaPregunta">
+          <option *ngFor="let p of provinciasIA" [value]="p">{{ p }}</option>
+        </select>
+        <button type="submit" class="btn btn-primary"><i class="feather icon-search"></i> Consultar IA</button>
+      </form>
+      <div *ngIf="respuestaIAProvincia" class="alert alert-info mt-2">
+        <i class="feather icon-cpu me-2"></i>{{ respuestaIAProvincia }}
+      </div>
+    </div>
+  </div>
+</div>

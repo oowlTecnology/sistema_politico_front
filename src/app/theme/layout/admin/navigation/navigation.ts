@@ -30,6 +30,14 @@ export const NavigationItems: NavigationItem[] = [
         classes: 'nav-item'
       },
       {
+        id: 'dashboard-presidencial',
+        title: 'Dashboard Presidencial',
+        type: 'item',
+        url: '/dashboard-presidencial',
+        icon: 'feather icon-award',
+        classes: 'nav-item'
+      },
+      {
         id: 'dash-ejecutivo',
         title: 'Dashboard Ejecutivo',
         type: 'item',

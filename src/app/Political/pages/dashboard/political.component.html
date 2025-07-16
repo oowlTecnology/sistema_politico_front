@@ -39,40 +39,74 @@
         <div class="filters-row">
           <div class="filter-group">
             <label>Provincia</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Santo Domingo</option>
+              <option>Santiago</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Municipio</label>
-            <input type="text" placeholder="Todos" />
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Este</option>
+              <option>Oeste</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Circunscripción</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>1</option>
+              <option>2</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Distrito Municipal</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Distrito 1</option>
+              <option>Distrito 2</option>
+            </select>
           </div>
         </div>
         <div class="filters-row">
           <div class="filter-group">
             <label>Sector</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Sector 1</option>
+              <option>Sector 2</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Paraje</label>
-            <input type="text" placeholder="Todos" />
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Paraje 1</option>
+              <option>Paraje 2</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Recinto</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Recinto 1</option>
+              <option>Recinto 2</option>
+            </select>
           </div>
           <div class="filter-group">
             <label>Colegio</label>
-            <select><option>Todos</option></select>
+            <select class="form-select custom-select">
+              <option>Todos</option>
+              <option>Colegio 1</option>
+              <option>Colegio 2</option>
+            </select>
           </div>
         </div>
-        <button type="button" class="btn btn-outline-primary">Más filtros</button>
+        <button type="button" class="btn btn-primary btn-lg mt-3" (click)="openFiltrosModal(filtrosModal)">
+          <i class="feather icon-sliders"></i> Más filtros
+        </button>
       </form>
     </div>
     <div class="sentiment-card">
@@ -120,3 +154,52 @@
     </div>
   </div>
 </div>
+
+<ng-template #filtrosModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Filtros Avanzados</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label">Sexo:</label>
+      <div class="d-flex gap-4 align-items-center">
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="sexo" id="masculino" value="masculino" [(ngModel)]="filtroSexo">
+          <label class="form-check-label" for="masculino">
+            <i class="feather icon-male me-1"></i> Masculino
+          </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="sexo" id="femenino" value="femenino" [(ngModel)]="filtroSexo">
+          <label class="form-check-label" for="femenino">
+            <i class="feather icon-female me-1"></i> Femenino
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Ocupación:</label>
+      <select class="form-select custom-select" [(ngModel)]="filtroOcupacion" name="ocupacion">
+        <option value="">Seleccione</option>
+        <option value="estudiante">Estudiante</option>
+        <option value="profesional">Profesional</option>
+        <option value="comerciante">Comerciante</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Concurrencia Electoral:</label>
+      <div class="d-flex flex-wrap gap-3">
+        <div class="form-check" *ngFor="let year of [2010,2012,2016,2020,2024]">
+          <input class="form-check-input" type="checkbox" [id]="'year'+year" [value]="year" [(ngModel)]="filtroAnios" name="anios">
+          <label class="form-check-label" [for]="'year'+year">{{ year }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cerrar</button>
+    <button type="button" class="btn btn-primary" (click)="aplicarFiltrosAvanzados(modal)">Aplicar Filtros</button>
+  </div>
+</ng-template>

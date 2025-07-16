@@ -54,6 +54,10 @@ const routes: Routes = [
       {
         path: 'callcenter',
         loadComponent: () => import('./Political/pages/callcenter/callcenter.component').then((c) => c.CallCenterComponent)
+      },
+      {
+        path: 'dashboard-presidencial',
+        loadComponent: () => import('./Political/pages/dashboard-presidencial/dashboard-presidencial/dashboard-presidencial').then((c) => c.DashboardPresidencial)
       }
     ]
   },
