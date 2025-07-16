@@ -1,0 +1,53 @@
+<div class="dash-ejecutivo-container">
+  <div class="resumen-row">
+    <div class="resumen-card" *ngFor="let card of resumen" [ngStyle]="{'background': card.color, 'color': '#fff'}">
+      <div class="icon"><i class="{{card.icon}}"></i></div>
+      <div class="title">{{card.title}}</div>
+      <div class="value">{{card.value}}</div>
+    </div>
+  </div>
+
+  <div class="ia-row">
+    <div class="ia-card prediccion">
+      <div class="icon"><i class="feather icon-award"></i></div>
+      <div class="title">Predicción IA Ganador</div>
+      <div class="valor">{{iaPrediccion.partido}} - {{iaPrediccion.porcentaje}}%</div>
+      <div class="desc">{{iaPrediccion.descripcion}}</div>
+    </div>
+    <div class="ia-card confianza">
+      <div class="title">Confianza del Modelo IA</div>
+      <apx-chart [series]="[iaConfianza]" [chart]="{type: 'radialBar', height: 200}" [plotOptions]="{radialBar: {hollow: {size: '70%'}, dataLabels: {value: {show: true, fontSize: '32px', color: '#222'}}}}" [labels]="['Confianza']" [colors]="['#1976d2']"></apx-chart>
+    </div>
+    <div class="ia-card analisis">
+      <div class="icon"><i class="feather icon-activity"></i></div>
+      <div class="title">Análisis Inteligente</div>
+      <div class="desc">{{iaAnalisis}}</div>
+    </div>
+  </div>
+
+  <div class="filtros-row">
+    <div class="filtro-group" *ngFor="let filtro of ['Provincia','Municipio','Circunscripción','Distrito Municipal','Sector','Paraje','Recinto','Colegio','Sexo','Ocupación']">
+      <label>{{filtro}}</label>
+      <input type="text" placeholder="Todos" />
+    </div>
+  </div>
+
+  <div class="graficos-row">
+    <div class="grafico-card">
+      <div class="grafico-title">Proyección por Partido</div>
+      <apx-chart [series]="proyeccionPartidoChart.series" [chart]="proyeccionPartidoChart.chart" [labels]="proyeccionPartidoChart.labels" [colors]="proyeccionPartidoChart.colors" [legend]="proyeccionPartidoChart.legend" [dataLabels]="proyeccionPartidoChart.dataLabels"></apx-chart>
+    </div>
+    <div class="grafico-card">
+      <div class="grafico-title">Tendencia Histórica de Participación</div>
+      <apx-chart [series]="tendenciaChart.series" [chart]="tendenciaChart.chart" [xaxis]="tendenciaChart.xaxis" [colors]="tendenciaChart.colors" [dataLabels]="tendenciaChart.dataLabels" [stroke]="tendenciaChart.stroke" [fill]="tendenciaChart.fill" [legend]="tendenciaChart.legend"></apx-chart>
+    </div>
+    <div class="grafico-card">
+      <div class="grafico-title">Crecimiento por Partido (Radar)</div>
+      <apx-chart [series]="radarChart.series" [chart]="radarChart.chart" [labels]="radarChart.labels" [colors]="radarChart.colors" [legend]="radarChart.legend"></apx-chart>
+    </div>
+  </div>
+  <div class="grafico-card grafico-barra-full">
+    <div class="grafico-title">Nivel de Participación por Provincia</div>
+    <apx-chart [series]="barrasProvincias.series" [chart]="barrasProvincias.chart" [xaxis]="barrasProvincias.xaxis" [yaxis]="barrasProvincias.yaxis" [colors]="barrasProvincias.colors" [legend]="barrasProvincias.legend" [dataLabels]="barrasProvincias.dataLabels"></apx-chart>
+  </div>
+</div>

@@ -17,7 +17,7 @@ const routes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./demo/dashboard/dashboard.component').then((c) => c.DashboardComponent)
+        loadComponent: () => import('./Political/pages/dashboard/political.component').then((c) => c.PoliticalComponent)
       },
       {
         path: 'dashboard2',
@@ -42,6 +42,18 @@ const routes: Routes = [
       {
         path: 'sample-page',
         loadComponent: () => import('./demo/extra/sample-page/sample-page.component').then((c) => c.SamplePageComponent)
+      },
+      {
+        path: 'political',
+        loadComponent: () => import('./Political/pages/dashboard/political.component').then((c) => c.PoliticalComponent)
+      },
+      {
+        path: 'dash-ejecutivo',
+        loadComponent: () => import('./Political/pages/dash_ejecutivo/dash-ejecutivo.component').then((c) => c.DashEjecutivoComponent)
+      },
+      {
+        path: 'callcenter',
+        loadComponent: () => import('./Political/pages/callcenter/callcenter.component').then((c) => c.CallCenterComponent)
       }
     ]
   },

@@ -1,0 +1,153 @@
+.dash-ejecutivo-container {
+  padding: 2rem;
+}
+
+.resumen-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.resumen-card {
+  flex: 1 1 180px;
+  min-width: 180px;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.resumen-card .icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.ia-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.ia-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ia-card .icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.ia-card .valor {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #388e3c;
+}
+.ia-card.confianza {
+  justify-content: center;
+}
+.ia-card.analisis .icon {
+  color: #1976d2;
+}
+
+.filtros-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.filtro-group {
+  flex: 1 1 180px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+}
+.filtro-group label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.graficos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.grafico-card {
+  flex: 1 1 350px;
+  min-width: 350px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.grafico-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.leyenda-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.5rem;
+  margin-top: 1rem;
+}
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+}
+.leyenda-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  display: inline-block;
+}
+
+.apexcharts-legend {
+  justify-content: center !important;
+  display: flex !important;
+  width: 100%;
+}
+
+.grafico-barra-full {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 2rem;
+  grid-column: 1 / -1;
+  padding-left: 0;
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.grafico-barra-full .grafico-title {
+  margin-left: 2rem;
+}
+:host ::ng-deep .grafico-barra-full .apexcharts-canvas {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 500px !important;
+  margin: 0 auto;
+}
+
+:host ::ng-deep .apexcharts-bar-series .apexcharts-series {
+  /* Colores personalizados para las barras: azul, amarillo, rojo */
+}
+
+:host ::ng-deep .apexcharts-bar-series .apexcharts-series path:nth-child(1) { fill: #1976d2 !important; }
+:host ::ng-deep .apexcharts-bar-series .apexcharts-series path:nth-child(2) { fill: #ffc107 !important; }
+:host ::ng-deep .apexcharts-bar-series .apexcharts-series path:nth-child(3) { fill: #e53935 !important; }
+
+@media (max-width: 1200px) {
+  .graficos-row { flex-direction: column; }
+  .resumen-row { flex-direction: column; }
+  .ia-row { flex-direction: column; }
+}

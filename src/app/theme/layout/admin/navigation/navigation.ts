@@ -28,6 +28,14 @@ export const NavigationItems: NavigationItem[] = [
         url: '/dashboard',
         icon: 'feather icon-home',
         classes: 'nav-item'
+      },
+      {
+        id: 'dash-ejecutivo',
+        title: 'Dashboard Ejecutivo',
+        type: 'item',
+        url: '/dash-ejecutivo',
+        icon: 'feather icon-briefcase',
+        classes: 'nav-item'
       }
     ]
   },
@@ -179,6 +187,14 @@ export const NavigationItems: NavigationItem[] = [
         url: 'https://codedthemes.com/item/datta-able-angular/',
         target: true,
         external: true
+      },
+      {
+        id: 'callcenter',
+        title: 'Call Center',
+        type: 'item',
+        url: '/callcenter',
+        icon: 'feather icon-phone',
+        classes: 'nav-item'
       }
     ]
   }

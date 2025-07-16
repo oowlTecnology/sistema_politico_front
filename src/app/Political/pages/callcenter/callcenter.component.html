@@ -1,0 +1,86 @@
+<div class="row mb-4 justify-content-start">
+  <div class="col-md-3 col-sm-6 mb-3" *ngFor="let card of cards">
+    <div class="card card-summary d-flex flex-row align-items-center {{card.color}}">
+      <div class="icon-container d-flex align-items-center justify-content-center">
+        <i class="{{card.icon}}"></i>
+      </div>
+      <div class="card-body p-2 text-white">
+        <div class="card-value fw-bold fs-4">{{ card.value }} <span *ngIf="card.value === ''"></span></div>
+        <div class="card-title fw-bold">{{ card.title }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="callcenter-resumen-row">
+  <div class="callcenter-resumen-card" *ngFor="let card of resumen" [ngStyle]="{'background': card.color, 'color': '#fff'}">
+    <div class="icon"><i class="{{card.icon}}"></i></div>
+    <div class="title">{{card.value}} {{card.title}}</div>
+  </div>
+</div>
+
+<div class="callcenter-main-grid">
+  <div class="callcenter-alertas">
+    <div class="alert-title"><i class="feather icon-alert-circle"></i> Alertas</div>
+    <div class="alerta alerta-warning" *ngIf="alertas[0]">
+      <b>{{alertas[0].titulo}}</b><br />{{alertas[0].desc}}
+    </div>
+    <div class="alerta alerta-danger" *ngIf="alertas[1]">
+      {{alertas[1].titulo}}
+    </div>
+    <div class="alerta alerta-info" *ngIf="alertas[2]">
+      {{alertas[2].titulo}}
+    </div>
+  </div>
+  <div class="callcenter-barra">
+    <apx-chart [series]="barrasEstado.series" [chart]="barrasEstado.chart" [xaxis]="barrasEstado.xaxis" [colors]="barrasEstado.colors" [legend]="barrasEstado.legend" [dataLabels]="barrasEstado.dataLabels"></apx-chart>
+  </div>
+  <div class="callcenter-liderazgo">
+    <apx-chart [series]="liderazgoRadial.series" [chart]="liderazgoRadial.chart" [labels]="liderazgoRadial.labels" [colors]="liderazgoRadial.colors" [plotOptions]="liderazgoRadial.plotOptions"></apx-chart>
+    <div class="liderazgo-label">
+      <b>{{liderazgo.nombre}}</b> – {{liderazgo.provincia}}
+    </div>
+  </div>
+  <div class="callcenter-llamadas-estado">
+    <apx-chart [series]="llamadasEstado.series" [chart]="llamadasEstado.chart" [xaxis]="llamadasEstado.xaxis" [colors]="llamadasEstado.colors" [legend]="llamadasEstado.legend" [dataLabels]="llamadasEstado.dataLabels"></apx-chart>
+  </div>
+</div>
+
+<div class="callcenter-historial-row">
+  <div class="callcenter-historial">
+    <div class="historial-title"><i class="feather icon-clock"></i> Historial de Llamadas</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Dirigente</th>
+          <th>Provincia</th>
+          <th>Resultado</th>
+          <th>Observación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let h of historial">
+          <td>{{h.hora}}</td>
+          <td>{{h.dirigente}}</td>
+          <td>{{h.provincia}}</td>
+          <td>{{h.resultado}}</td>
+          <td>{{h.observacion}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callcenter-observaciones">
+    <table>
+      <thead>
+        <tr><th>Hora</th><th>Observación</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of observaciones">
+          <td>{{o.hora}}</td>
+          <td>{{o.observacion}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

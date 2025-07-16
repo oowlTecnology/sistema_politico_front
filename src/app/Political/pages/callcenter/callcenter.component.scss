@@ -1,0 +1,182 @@
+.callcenter-container {
+  padding: 2rem;
+}
+
+.callcenter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1976d2;
+  color: #fff;
+  padding: 1.2rem 2rem;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 1.5rem;
+}
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.header-actions i {
+  font-size: 1.5rem;
+  margin-left: 1.2rem;
+  cursor: pointer;
+}
+
+.callcenter-resumen-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.callcenter-resumen-card {
+  flex: 1 1 180px;
+  min-width: 180px;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.callcenter-resumen-card .icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.callcenter-main-grid {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.2fr 1.2fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.callcenter-alertas {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 1rem 1.5rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+.alert-title {
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+  color: #ff9800;
+}
+.alerta {
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.7rem;
+  font-size: 1rem;
+}
+.alerta-warning { background: #fff3cd; color: #856404; }
+.alerta-danger { background: #f8d7da; color: #721c24; }
+.alerta-info { background: #e2e3e5; color: #383d41; }
+
+.callcenter-barra, .callcenter-liderazgo, .callcenter-llamadas-estado {
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem 1rem 1.5rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.callcenter-liderazgo {
+  justify-content: center;
+}
+.liderazgo-label {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.callcenter-historial-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.callcenter-historial, .callcenter-observaciones {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 1.2rem 1rem;
+  flex: 2;
+}
+.callcenter-observaciones {
+  flex: 1;
+}
+.historial-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+th, td {
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.98rem;
+}
+th {
+  background: #f5f6fa;
+  font-weight: 600;
+}
+
+.card-summary {
+  border-radius: 10px;
+  min-height: 90px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 0 0.5rem;
+  .icon-container {
+    font-size: 2.2rem;
+    margin-right: 1rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+  }
+  .card-body {
+    padding: 0;
+    .card-value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.1rem;
+      color: #fff;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #fff;
+    }
+  }
+}
+.card-green {
+  background: linear-gradient(90deg, #43b97f 0%, #36c486 100%);
+}
+.card-blue {
+  background: linear-gradient(90deg, #3498db 0%, #4a90e2 100%);
+}
+.card-orange {
+  background: linear-gradient(90deg, #ff9068 0%, #fd746c 100%);
+}
+
+@media (max-width: 1200px) {
+  .callcenter-main-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+  }
+  .callcenter-historial-row {
+    flex-direction: column;
+  }
+}
+@media (max-width: 800px) {
+  .callcenter-resumen-row { flex-direction: column; }
+  .callcenter-main-grid { grid-template-columns: 1fr; }
+}

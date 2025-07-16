@@ -1,0 +1,124 @@
+.dashboard-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.summary-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.summary-card {
+  flex: 1 1 180px;
+  min-width: 180px;
+  background: #f5f6fa;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.summary-card .icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+.summary-card.militantes { background: #474b5e; color: #fff; }
+.summary-card.nuevos-militantes { background: #4285f4; color: #fff; }
+.summary-card.fidelizados { background: #4fc3f7; color: #fff; }
+.summary-card.dirigentes { background: #6c757d; color: #fff; }
+.summary-card.meta-dirigentes { background: #ffb74d; color: #fff; }
+.summary-card.recinto { background: #ff6f1a; color: #fff; }
+
+.dashboard-content {
+  display: flex;
+  gap: 2rem;
+}
+
+.filters {
+  flex: 2;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.filters-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.filter-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.filter-group label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.sentiment-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sentiment-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.sentiment-chart {
+  margin-bottom: 1rem;
+}
+.sentiment-legend {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.legend {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+.legend.green { background: #4caf50; }
+.legend.yellow { background: #ffc107; }
+.legend.red { background: #f44336; }
+
+.dashboard-row {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.dashboard-col {
+  flex: 1;
+  min-width: 0;
+}
+.dashboard-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 1.2rem 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-card-title {
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-content { flex-direction: column; }
+  .summary-cards { flex-direction: column; }
+  .dashboard-row { flex-direction: column; }
+}
