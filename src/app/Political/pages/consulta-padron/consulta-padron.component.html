@@ -1,0 +1,125 @@
+<div class="consulta-padron-container">
+  <div class="padron-header bg-primary text-white text-center py-2 rounded-top">
+    <h4 class="mb-0 fw-bold">CONSULTA AL PADRÓN ELECTORAL</h4>
+  </div>
+
+  <div class="d-flex align-items-center justify-content-start mt-3 mb-2" style="width: 100vw;">
+    <form class="consulta-form d-flex" (ngSubmit)="buscar()" style="margin-left: 0;">
+      <button class="btn btn-primary btn-lg me-2" type="submit">BUSCAR</button>
+      <input type="text" class="form-control form-control-lg" placeholder="Cédula de identidad"
+             [(ngModel)]="cedula" name="cedula" required maxlength="13"
+             style="width: 18ch; min-width: 18ch; max-width: 18ch;">
+    </form>
+  </div>
+
+  <div *ngIf="resultado as r">
+    <div class="padron-resultado-card p-0 rounded shadow-lg bg-white mx-auto mt-4">
+      <div class="row g-0 align-items-center border-bottom p-3 pb-2">
+        <div class="col-auto position-relative">
+          <img [src]="r.foto ? 'data:image/jpeg;base64,' + r.foto : ''" alt="Foto" class="foto-cedula rounded border" width="90" height="110">
+        </div>
+        <div class="col ps-3">
+          <div class="fw-bold fs-4 mb-1 text-uppercase">{{ r.nombres }} {{ r.apellidos }}</div>
+          <div class="mb-1"><b>Cédula:</b> <span class="text-primary fw-bold" style="text-decoration: underline;">{{ r.cedula }}</span></div>
+          <div class="mb-1 d-flex align-items-center flex-wrap gap-2">
+            <span><b>Rk.:</b> <span class="badge bg-warning text-dark" style="color:#0056b3; background:#ffe082;">{{ r.rk }}</span></span>
+            <span><b>Rango Edad:</b> <span class="badge bg-info text-dark" style="text-decoration: underline;">{{ r.rangoEdad }}</span></span>
+            <span><b>Concurrencia:</b> <span class="badge bg-success">{{ r.concurrencia }}</span></span>
+            <span><b>Partido:</b> <span class="badge bg-primary">{{ r.partido }}</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="padron-colegio-section bg-colegio px-3 py-2 border-bottom">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-1">
+          <div><b>Colegio:</b> <span class="fw-bold text-primary" style="text-decoration: underline;">{{ r.colegio }}</span></div>
+          <div><b>Posición:</b> <span class="fw-bold text-primary">{{ r.posicion }}</span></div>
+          <div class="ms-auto text-uppercase small text-white bg-dark px-2 py-1 rounded"><b>VOTA EN (SIN MILITANCIA)</b></div>
+        </div>
+        <div class="row g-2 mb-1">
+          <div class="col-12 col-md-4"><b>Recinto:</b> <span class="text-primary">{{ r.recinto }}</span></div>
+          <div class="col-12 col-md-4"><b>Dirección:</b> <span class="text-primary">{{ r.direccion }}</span></div>
+          <div class="col-12 col-md-4"><b>Municipio:</b> <span class="text-primary">{{ r.municipio }}</span></div>
+          <div class="col-12 col-md-4"><b>Provincia:</b> <span class="text-primary">{{ r.provincia }}</span></div>
+          <div class="col-12 col-md-4"><b>Distrito M.:</b> <span class="text-primary">{{ r.distrito }}</span></div>
+        </div>
+      </div>
+<br>
+      <div class="info-colegio-table mt-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center mb-0">
+            <thead class="table-colegio-head">
+              <tr>
+                <th>SEXO</th>
+                <th>EDAD</th>
+                <th>Milit.</th>
+                <th>Puros</th>
+                <th>Multi Milit.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of r.infoColegio; let i = index">
+                <td>
+                  <ng-container [ngSwitch]="true">
+                    <span *ngSwitchCase="row.sexo === 'Mujeres'">♀️</span>
+                    <span *ngSwitchCase="row.sexo === 'Hombres' && row.edad !== '56+'">♂️</span>
+                    <span *ngSwitchCase="row.edad === '56+'">👴</span>
+                  </ng-container>
+                  {{ row.sexo }}
+                </td>
+                <td>{{ row.edad }}</td>
+                <td>
+                  <ng-container *ngIf="row.milit !== null; else noMilCell">
+                    <div class="bar-container">
+                      <div class="bar bar-milit" [style.width.%]="row.milit / r.maxMilit * 100">{{ row.milit }}</div>
+                    </div>
+                    <ng-container *ngIf="row.partido">
+                      <!--
+                      <span *ngIf="row.partidoLogo" class="partido-logo-tabla ms-1">
+                        <img [src]="row.partidoLogo" alt="logo {{row.partido}}" />
+                      </span>
+                      -->
+                      <span class="badge bg-secondary ms-1">{{ row.partido }}</span>
+                    </ng-container>
+                  </ng-container>
+                  <ng-template #noMilCell>
+                    <span *ngIf="row.noMil">NO MIL. {{ row.noMil }}</span>
+                  </ng-template>
+                </td>
+                <td>
+                  <ng-container *ngIf="row.puros !== null">
+                    <div class="bar-container">
+                      <div class="bar bar-puros" [style.width.%]="row.puros / r.maxPuros * 100">{{ row.puros }}</div>
+                    </div>
+                  </ng-container>
+                </td>
+                <td>
+                  <ng-container *ngIf="row.multi !== null">
+                    <div class="bar-container">
+                      <div class="bar bar-multi" [style.width.%]="row.multi / r.maxMulti * 100">{{ row.multi }}</div>
+                    </div>
+                  </ng-container>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="chart-section mt-4 dot-chart-concurrencia">
+        <div class="dot-chart-row">
+          <ng-container *ngFor="let d of [{year:2012, partido:'PLD', color:'#8e24aa'}, {year:2016, partido:'PLD', color:'#8e24aa'}, {year:2020, partido:'PRM', color:'#1976d2'}, {year:2024, partido:'PRM', color:'#1976d2'}]">
+            <div class="dot-chart-item" [ngStyle]="{'background': d.color}" [attr.title]="d.partido">
+              <span class="dot-chart-label">{{ d.partido[0] }}</span>
+            </div>
+            <div class="dot-chart-year">{{ d.year }}</div>
+          </ng-container>
+        </div>
+        <div class="dot-chart-title">Historial de concurrencia electoral</div>
+      </div>
+
+      <div class="padron-footer text-center py-2 small text-muted bg-light rounded-bottom">
+        <span class="text-danger">Versión 2025</span>
+      </div>
+    </div>
+  </div>
+</div>

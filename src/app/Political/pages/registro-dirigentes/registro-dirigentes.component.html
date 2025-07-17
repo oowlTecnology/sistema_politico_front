@@ -1,0 +1,106 @@
+<div class="card">
+  <div class="card-header">
+    <h2 class="titulo">Registro de Dirigentes</h2>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="registroForm" (ngSubmit)="registrar()" class="registro-form">
+      <!-- Cédula y botón consultar: fila sola -->
+      <div class="form-row" style="flex: 1 1 100%; min-width: 300px;">
+        <label for="cedula">Cédula</label>
+        <div class="input-group">
+          <input id="cedula" type="text" formControlName="cedula" placeholder="000-0000000-0" [class.invalid]="f['cedula'].touched && f['cedula'].invalid">
+          <button type="button" (click)="consultarCedula()" [disabled]="consultando">{{ consultando ? 'Consultando...' : 'Consultar' }}</button>
+        </div>
+        <div class="error" *ngIf="f['cedula'].touched && f['cedula'].invalid">
+          <span *ngIf="f['cedula'].errors?.required">La cédula es obligatoria.</span>
+          <span *ngIf="f['cedula'].errors?.pattern">Formato inválido (000-0000000-0).</span>
+        </div>
+      </div>
+      <!-- Fila 1: Nombre, Dirección principal, Otra dirección -->
+      <div class="form-row">
+        <label for="nombreCompleto">Nombre completo</label>
+        <input id="nombreCompleto" type="text" formControlName="nombreCompleto" placeholder="Nombre y Apellido" [class.invalid]="f['nombreCompleto'].touched && f['nombreCompleto'].invalid">
+        <div class="error" *ngIf="f['nombreCompleto'].touched && f['nombreCompleto'].invalid">
+          El nombre es obligatorio.
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="direccion">Dirección principal</label>
+        <input id="direccion" type="text" formControlName="direccion" placeholder="Dirección principal" [class.invalid]="f['direccion'].touched && f['direccion'].invalid">
+        <div class="error" *ngIf="f['direccion'].touched && f['direccion'].invalid">
+          La dirección es obligatoria.
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="otraDireccion">Otra dirección</label>
+        <input id="otraDireccion" type="text" formControlName="otraDireccion" placeholder="Otra dirección (opcional)">
+      </div>
+      <!-- Fila 2: Teléfono casa, Teléfono celular, Provincia -->
+      <div class="form-row">
+        <label for="telefonoCasa">Teléfono casa</label>
+        <input id="telefonoCasa" type="text" formControlName="telefonoCasa" placeholder="809-000-0000" [class.invalid]="f['telefonoCasa'].touched && f['telefonoCasa'].invalid">
+        <div class="error" *ngIf="f['telefonoCasa'].touched && f['telefonoCasa'].invalid">
+          <span *ngIf="f['telefonoCasa'].errors?.pattern">Formato inválido (809-000-0000).</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="telefonoCelular">Teléfono celular</label>
+        <input id="telefonoCelular" type="text" formControlName="telefonoCelular" placeholder="829-000-0000" [class.invalid]="f['telefonoCelular'].touched && f['telefonoCelular'].invalid">
+        <div class="error" *ngIf="f['telefonoCelular'].touched && f['telefonoCelular'].invalid">
+          <span *ngIf="f['telefonoCelular'].errors?.required">El celular es obligatorio.</span>
+          <span *ngIf="f['telefonoCelular'].errors?.pattern">Formato inválido (829-000-0000).</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="provincia">Provincia</label>
+        <select id="provincia" formControlName="provincia" [class.invalid]="f['provincia'].touched && f['provincia'].invalid">
+          <option value="">Seleccione provincia</option>
+          <option *ngFor="let p of provincias" [value]="p.value">{{ p.label }}</option>
+        </select>
+        <div class="error" *ngIf="f['provincia'].touched && f['provincia'].invalid">
+          Seleccione una provincia.
+        </div>
+      </div>
+      <!-- Fila 3: Municipio, Recinto, Colegio -->
+      <div class="form-row">
+        <label for="municipio">Municipio</label>
+        <select id="municipio" formControlName="municipio" [class.invalid]="f['municipio'].touched && f['municipio'].invalid">
+          <option value="">Seleccione municipio</option>
+          <option *ngFor="let m of municipios" [value]="m.value">{{ m.label }}</option>
+        </select>
+        <div class="error" *ngIf="f['municipio'].touched && f['municipio'].invalid">
+          Seleccione un municipio.
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="recinto">Recinto</label>
+        <select id="recinto" formControlName="recinto" [class.invalid]="f['recinto'].touched && f['recinto'].invalid">
+          <option value="">Seleccione recinto</option>
+          <option *ngFor="let r of recintos" [value]="r.value">{{ r.label }}</option>
+        </select>
+        <div class="error" *ngIf="f['recinto'].touched && f['recinto'].invalid">
+          Seleccione un recinto.
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="colegio">Colegio electoral</label>
+        <select id="colegio" formControlName="colegio" [class.invalid]="f['colegio'].touched && f['colegio'].invalid">
+          <option value="">Seleccione colegio</option>
+          <option *ngFor="let c of colegios" [value]="c.value">{{ c.label }}</option>
+        </select>
+        <div class="error" *ngIf="f['colegio'].touched && f['colegio'].invalid">
+          Seleccione un colegio.
+        </div>
+      </div>
+      <!-- Comentario: fila sola -->
+      <div class="form-row" style="flex: 1 1 100%; min-width: 300px;">
+        <label for="comentario">Comentario</label>
+        <textarea id="comentario" formControlName="comentario" rows="2" placeholder="Comentario adicional"></textarea>
+      </div>
+      <!-- Botón: fila sola -->
+      <div class="card-actions form-actions" style="flex: 1 1 100%;">
+        <button type="submit">Registrar</button>
+      </div>
+    </form>
+  </div>
+</div>

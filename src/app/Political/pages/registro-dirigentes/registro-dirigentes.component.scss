@@ -1,0 +1,129 @@
+h2 {
+  color: #1976d2;
+  margin-bottom: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.10), 0 1.5px 4px 0 rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  background: #1976d2;
+  color: #fff;
+  padding: 1.5rem 2rem 1rem 2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.card-header .titulo {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.card-body {
+  padding: 2rem 3vw;
+}
+
+.registro-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 2vw;
+}
+
+.form-row {
+  flex: 1 1 calc(33.333% - 2vw);
+  min-width: 220px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input, select, textarea, button {
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #cfd8dc;
+  padding: 0.5rem 0.75rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px #1976d220;
+}
+
+input.invalid, select.invalid {
+  border-color: #e53935;
+  background: #ffebee;
+}
+
+.error {
+  color: #e53935;
+  font-size: 0.92rem;
+  margin-top: -0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+button[type="button"], button[type="submit"] {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  padding: 0.5rem 1.2rem;
+}
+
+button[disabled] {
+  background: #b0bec5;
+  color: #ececec;
+  cursor: not-allowed;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .form-row {
+    flex: 1 1 calc(50% - 2vw);
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    width: 100vw;
+    border-radius: 0;
+  }
+  .card-header, .card-body {
+    padding: 1rem;
+  }
+  .registro-form {
+    gap: 1rem 0.5vw;
+  }
+  .form-row {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
